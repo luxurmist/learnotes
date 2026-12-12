@@ -1,7 +1,7 @@
 # Git使用
 
 ---
-## 基本流程
+## 常用命令
 
 ### 配置用户信息
 ```text
@@ -28,7 +28,7 @@ cd learnotes
 
 ### 创建分支
 ```text
-git checkout -b new-feature
+git switch -c new-feature
 ```
 
 ## 暂存文件
@@ -53,9 +53,24 @@ git pull origin new-feature
 git push
 ```
 
+## 在远程创建同名分支并推送，同时设置上游
+```text
+git push -u origin new-feature
+```
+
 ## 合并分支
 ```text
-git checkout main
-git pull origin main
+git switch main
+git pull
 git merge new-feature
+```
+
+## 删除已合并的分支
+```text
+git branch -d new-feature
+```
+
+## 删除远程分支
+```text
+git push origin --delete new-feature
 ```
