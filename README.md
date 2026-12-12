@@ -1,18 +1,16 @@
 # LEARNOTES
 
 ## Intro
-Personal learn notes.
+personal learn notes.
 
 ## Item
-1. rust-lang rust语言  
-learn by:  
-《The Rust Programming Language》  
-
-2. self-taught 自考（080901计科）  
-learn by:  
-《计算机系统原理》 13015 机械工业出版社 2023年版
-
-3. markdown
+- **rust-lang** learn by:  
+[《The Rust Programming Language》](https://kaisery.github.io/trpl-zh-cn/)
+- **web** learn by:
+[MDN Web Docs](https://developer.mozilla.org/zh-CN/)
+- **higher education examination for self-learner (080901)** learn by:  
+[《计算机系统原理》 13015 机械工业出版社 2023年版](https://www.cmpedu.com/books/book/5607319.htm)
+- **markdown**
 
 ## License
 learnotes is licensed under either of
