@@ -11,6 +11,7 @@ personal learn notes.
 - **higher education examination for self-learner (080901)** learn by:  
 [《计算机系统原理》 13015 机械工业出版社 2023年版](https://www.cmpedu.com/books/book/5607319.htm)
 - **markdown**
+- **sql**
 
 ## License
 learnotes is licensed under either of
