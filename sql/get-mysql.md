@@ -448,4 +448,22 @@ SHOW INDEX FROM table_name\G
 
 -- 查看执行计划
 EXPLAIN
+
+-- 联合索引遵循最左前缀法则
 ```
+
+## 慢查询日志
+```sql
+@@slow_query_log 1开0关
+@@long_query_time 默认10s
+@@datadir 数据库目录
+```
+
+## 视图
+```sql
+CREATE VIEW view_name AS
+SELECT column1, column2, ...
+FROM table_name
+WHERE condition;
+```
+
