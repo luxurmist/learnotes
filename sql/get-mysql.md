@@ -10,9 +10,34 @@ DQL 数据查询，管查数据
 DCL 数据控制，用户权限
 ```
 
-### 查看版本
+### MySQL命令
 ```sql
+-- 连接到 MySQL 数据库
+mysql -u 用户名 -p
+-- 查看版本
 SELECT VERSION();
+```
+
+### 完整书写顺序
+```sql
+SELECT
+FROM
+WHERE
+GROUP BY
+HAVING
+ORDER BY
+LIMIT
+```
+
+### 完整执行顺序
+```sql
+FROM
+WHERE
+GROUP BY
+HAVING
+SELECT
+ORDER BY
+LIMIT
 ```
 
 ### 导入
@@ -97,6 +122,7 @@ TIMESTAMP 时间戳
 写在类型后
 非空    NOT NULL
 唯一    UNIQUE
+联合唯一UNIQUE(x,x)
 默认值  DEFAULT 1 默认值1，字符串加单引号
 
 主键    PRIMARY KEY
@@ -155,17 +181,228 @@ WHERE condition;
 TRUNCATE TABLE table_name;
 ```
 
-### 删除数据
+### 查询数据
+```sql
+SELECT [DISTINCT] column1 [AS 'xx'], column2, ...
+FROM table_name
+[WHERE condition]
+[ORDER BY column_name [ASC | DESC]]
+[LIMIT number];
+
+DISTINCT  去重
+AS 别名
+```
+
+### 查询条件
+```sql
+=
+!=
+>
+<
+>=
+<=
+
+AND
+OR
+NOT
+
+BETWEEN 0 AND 100 -- >=0 <=100
+
+IN ('xxx','xxx')
+
+LIKE '%com' 模糊查询，%零个或多个，_一个，不区分大小写
+
+IS NULL
+IS NOT NULL
+```
+
+### 结果排序
+```sql
+SELECT column1, column2, ...
+FROM table_name
+ORDER BY column1 [ASC | DESC], column2 [ASC | DESC], ...;
+
+ASC 升序 默认
+DESC 降序
+```
+
+### 限制条数
+```sql
+LIMIT 10 只要前10行
+LIMIT 5 15 6行开始，取15行
+```
+
+### 书写顺序与执行顺序
+```text
+SELECT -> FROM -> WHERE -> ORDER BY -> LIMIT
+FROM -> WHERE -> SELECT -> ORDER BY -> LIMIT
+AS在 ORDER BY 可用，WHERE 不可用
+```
+
+### 聚合函数
+```text
+SELECT function(*) FROM table_name;
+
+COUNT()     统计行数或非 NULL 值数量
+SUM()       对数值列求和
+AVG()       计算平均值
+MAX()/MIN() 求最大值与最小值
+```
+
+### 结果分组
+```sql
+SELECT column1, count(column2)
+FROM table_name
+WHERE condition
+GROUP BY column1 HAVING count(column2) > 5
+ORDER BY column1;
+
+HAVING  分组后筛选
+```
+
+## 函数
+
+### 字符串函数
+```sql
+CONCAT(s1,s2...sn)  字符串 s1,s2 等多个字符串合并为一个字符串
+CHAR_LENGTH(s)      返回字符串 s 的字符数
+LENGTH(s)           返回字符串 s 的字节数
+SUBSTRING(s, 1, 3)  截取，第1个开始取3个
+REPLACE(s, s1, s2)  将字符串 s2 替代字符串 s 中的字符串 s1
+TRIM(s)             去掉字符串 s 开始和结尾处的空格
+UPPER(s)            将字符串转换为大写
+LOWER(s)            将字符串转换为小写
+LPAD(s1,len,s2)     在字符串 s1 的开始处填充字符串 s2，使字符串长度达到 len
+```
+
+### 数值函数
+```sql
+ROUND(x [,y])       返回离 x 最近的整数，可选参数 y 表示要四舍五入的小数位数，如果省略，则返回整数
+FLOOR(x)            返回小于或等于 x 的最大整数
+CEIL(x)             返回大于或等于 x 的最小整数
+MOD(x,y)            返回 x 除以 y 以后的余数
+RAND()              返回 0 到 1 的随机数
+```
+
+### 日期函数
+```sql
+NOW()               返回当前日期和时间
+CURDATE()           返回当前日期
+CURTIME()           返回当前时间
+YEAR(d)             返回年份
+MONTH(d)            返回月份
+DAY(d)              返回日期
+
+DATE_FORMAT(d,f)    按表达式 f 的要求显示日期 d
+%Y 年
+%m 月
+%d 日
+%H 时
+%i 分
+%s 秒
+DATEDIFF(d1,d2)     计算日期 d2 到 d1 之间相隔的天数
+DATE_ADD(d，INTERVAL expr type) 计算起始日期 d 加上一个时间段后的日期
+type: YEAR MONTH DAY HOUR MINUTE SECOND
+DATE_SUB(d, INTERVAL expr type) 减去
+```
+
+### 条件函数
+```sql
+IF(expr,v1,v2)      如果表达式 expr 成立，返回结果 v1；否则，返回结果 v2
+IFNULL(v1,v2)       如果 v1 的值不为 NULL，则返回 v1，否则返回 v2
+
+CASE expression
+    WHEN condition1 THEN result1
+    WHEN condition2 THEN result2
+   ...
+    WHEN conditionN THEN resultN
+    ELSE result
+END
+```
+
+### JSON函数
 ```sql
 
 ```
 
-### 删除数据
+### 窗口函数
 ```sql
+为结果集中的每一行分配一个连续的不重复整数序号
+ROW_NUMBER() OVER (
+    [PARTITION BY expr1, expr2,...]
+    ORDER BY expr1 [ASC | DESC], expr2,...
+)
+PARTITION BY    将结果集划分为分区
+ORDER BY        对每个分区中的行进行排序
+
+RANK() OVER() 名次可重复且跳号
+DENSE_RANK() OVER() 名次可重复且不跳号
 
 ```
 
-### 删除数据
+## 外键约束
 ```sql
+[CONSTRAINT [symbol]] FOREIGN KEY
+    [index_name] (col_name, ...)
+    REFERENCES tbl_name (col_name,...)
+    [ON DELETE reference_option]
+    [ON UPDATE reference_option]
 
+reference_option:
+    RESTRICT | CASCADE | SET NULL | NO ACTION | SET DEFAULT
+```
+
+## 多表查询
+
+### 内连接
+```sql
+SELECT column1, column2, ...
+FROM table1
+INNER JOIN table2 ON table1.column_name = table2.column_name;
+```
+
+### 外连接
+```sql
+SELECT column1, column2, ...
+FROM table1
+LEFT JOIN table2 ON table1.column_name = table2.column_name;
+
+SELECT column1, column2, ...
+FROM table1
+RIGHT JOIN table2 ON table1.column_name = table2.column_name;
+```
+
+### UNION连接
+```sql
+SELECT column1, column2, ...
+FROM table1
+WHERE condition1
+UNION
+SELECT column1, column2, ...
+FROM table2
+WHERE condition2
+[ORDER BY column1, column2, ...];
+```
+
+### 子查询
+```sql
+子查询是嵌套在另一条 SQL 中的 SELECT 语句，必须用括号括起来
+
+IN 可以处理子查询返回多行的情况
+
+EXISTS 只判断子查询是否有结果，SELECT 1 只是习惯写法，写 SELECT * 结果也一样，只关心有没有行，不关心列
+
+> ANY：大于其中最小值即可
+> ALL：必须大于其中最大值
+
+子查询里有 NULL 时，ANY、ALL 可能得到 UNKNOWN，需要特别小心
+
+FROM 中的派生表必须起别名
+
+标量子查询：1 行 1 列，0 行为 NULL
+列子查询：1 列多行，用 IN、NOT IN、ANY、ALL
+行子查询：1 行多列，左右列数必须一致
+表子查询：用在 FROM 中，必须有别名
+
+只判断存在用 EXISTS 或 IN，需要子查询表的字段时用 JOIN
 ```
