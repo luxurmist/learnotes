@@ -406,3 +406,46 @@ FROM 中的派生表必须起别名
 
 只判断存在用 EXISTS 或 IN，需要子查询表的字段时用 JOIN
 ```
+
+## 事务
+
+```sql
+-- 开启事务
+START TRANSACTION; -- BEGIN
+-- 提交事务
+COMMIT;
+-- 回滚事务
+ROLLBACK;
+
+-- ACID
+A 原子性
+C 一致性
+I 隔离性
+D 持久性 
+
+-- 隔离级别
+READ UNCOMMITTED 读未提交
+READ COMMITTED  读已提交 不会脏读
+REPEATABLE READ  可重复读 默认
+SERIALIZABLE  串行化 不会幻读
+
+-- 查看隔离级别
+SELECT @@transaction_isolation
+
+-- 保存点
+SAVEPOINT name;
+POLLBACK name;
+```
+
+## 索引
+```sql
+CREATE INDEX index_name
+ON table_name (column1 [ASC|DESC], column2 [ASC|DESC], ...);
+
+DROP INDEX index_name ON table_name;
+
+SHOW INDEX FROM table_name\G
+
+-- 查看执行计划
+EXPLAIN
+```
