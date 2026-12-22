@@ -533,3 +533,44 @@ SELECT * FROM information_schema.TRIGGERS WHERE TRIGGER_NAME = '触发器名';
 -- 删除触发器
 DROP TRIGGER IF EXISTS 触发器名;
 ```
+
+## 用户管理
+```sql
+-- 创建用户
+CREATE USER 'username'@'host' IDENTIFIED BY 'password';
+-- host：指定用户可以从哪些主机连接。localhost 仅允许本地连接，% 允许从任何主机连接。
+
+-- 授权
+GRANT privileges ON database_name.* TO 'username'@'host';
+-- privileges：所需的权限，ALL PRIVILEGES、SELECT、INSERT、UPDATE、DELETE 等。
+
+-- 刷新权限
+FLUSH PRIVILEGES;
+
+-- 查看用户权限
+SHOW GRANTS FOR 'username'@'host';
+
+-- 撤销权限
+REVOKE privileges ON database_name.* FROM 'username'@'host';
+
+-- 删除用户
+DROP USER 'username'@'host';
+
+-- 修改用户密码
+ALTER USER 'username'@'host' IDENTIFIED BY 'new_password';
+
+-- 忘记root密码
+sudo systemctl stop mysql
+sudo tee /var/lib/mysql/mysql-init.sql >/dev/null <<'EOF'
+ALTER USER 'root'@'localhost' IDENTIFIED BY '这里换成强密码';
+EOF
+sudo chmod 600 /var/lib/mysql/mysql-init.sql
+sudo -u mysql mysqld --init-file=/var/lib/mysql/mysql-init.sql
+sudo rm -f /var/lib/mysql/mysql-init.sql
+```
+
+## 备份与恢复
+```shell
+mysqldump -u username -p database_name > output_file.sql
+mysql -u username -p database_name your_database < output_file.sql
+```
