@@ -467,3 +467,69 @@ FROM table_name
 WHERE condition;
 ```
 
+## 变量
+```sql
+以@开头
+SELECT AVG(price) INTO @vag_price FROM table_name;
+SET @avg = (SELECT AVG(price) FROM table_name);
+
+生命周期为一次MySQL连接
+
+用户变量 @
+系统变量 @@
+局部变量 DECLARE i INT; -- 只能写在存储过程中
+```
+## 存储过程
+```sql
+存储在数据库里的一段SQL程序
+
+DELIMITER end_label
+CREATE
+    [DEFINER = { user | CURRENT_USER }]
+　PROCEDURE sp_name ([proc_parameter[,...]])
+    [characteristic ...] routine_body
+ 
+proc_parameter:
+    [ IN | OUT | INOUT ] param_name type
+ 
+characteristic:
+    COMMENT 'string'
+  | LANGUAGE SQL
+  | [NOT] DETERMINISTIC
+  | { CONTAINS SQL | NO SQL | READS SQL DATA | MODIFIES SQL DATA }
+  | SQL SECURITY { DEFINER | INVOKER }
+ 
+routine_body:
+　　Valid SQL routine statement
+ 
+[begin_label:] BEGIN
+　　[statement_list]
+　　　　……
+END end_label
+DELIMITER ;
+
+
+CALL sp_name();
+
+```
+
+## 触发器
+```sql
+-- 创建触发器
+DELIMITER //
+CREATE TRIGGER 触发器名
+触发时机(BEFORE/AFTER) 触发事件(INSERT/UPDATE/DELETE)
+ON 表名 FOR EACH ROW  -- FOR EACH ROW：行级触发器（每操作一行触发一次）
+BEGIN
+    -- 触发器逻辑（可使用 NEW/OLD 关键字引用数据）
+    -- NEW：INSERT/UPDATE 时，代表“新数据”
+    -- OLD：UPDATE/DELETE 时，代表“旧数据”
+END //
+DELIMITER ;
+
+-- 查看触发器（所有触发器存储在 information_schema.TRIGGERS 表中）
+SELECT * FROM information_schema.TRIGGERS WHERE TRIGGER_NAME = '触发器名';
+
+-- 删除触发器
+DROP TRIGGER IF EXISTS 触发器名;
+```
